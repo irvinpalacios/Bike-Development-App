@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output — do not commit compiled artifacts
+client/dist/
+server/dist/
+
+# SQLite database — runtime data, not source
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln

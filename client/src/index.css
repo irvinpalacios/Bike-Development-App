@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Kinetic Neon — Global base ──────────────────────────────────────────── */
+
+@layer base {
+  /* Lock the viewport — app shell never scrolls at the browser level */
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  html {
+    /* HR zone CSS variables — shared across Recharts and Tailwind elements */
+    --zone-1: #94a3b8; /* slate-400  — Recovery */
+    --zone-2: #34d399; /* emerald-400 — Aerobic Base (hero zone) */
+    --zone-3: #fbbf24; /* amber-400  — Tempo */
+    --zone-4: #f97316; /* orange-400 — Threshold */
+    --zone-5: #f43f5e; /* rose-500   — VO₂ Max */
+  }
+
+  body {
+    @apply bg-surface-dim text-on-surface font-jakarta antialiased;
+    /* Prevent a white flash during font load */
+    background-color: #0a0a0b;
+  }
+
+  /* Scrollbar styling for the dark theme */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a2b #0a0a0b;
+  }
+  *::-webkit-scrollbar       { width: 6px; height: 6px; }
+  *::-webkit-scrollbar-track { background: #0a0a0b; }
+  *::-webkit-scrollbar-thumb { background: #2a2a2b; border-radius: 3px; }
+}
+
+/* ── Custom utilities ────────────────────────────────────────────────────── */
+
+@layer utilities {
+  /* Glass & gradient surfaces */
+  .glass {
+    @apply backdrop-blur-xl bg-tertiary-container/60;
+  }
+
+  /* Ghost border — felt, not seen */
+  .border-ghost {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Neon progress bar glow */
+  .progress-neon {
+    box-shadow: 0 0 12px rgba(204, 255, 0, 0.55);
+  }
+
+  /* Lexend italic oblique — forward motion for display text */
+  .display-text {
+    @apply font-lexend italic;
+  }
+
+  /* Instrument panel label style */
+  .label-panel {
+    @apply font-jakarta text-xs font-semibold uppercase tracking-[0.1em] text-on-muted;
+  }
+}
